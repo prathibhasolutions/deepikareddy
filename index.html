@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Deepika Reddy - Wellness Consultant</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- AOS Animation -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#6f30a0;
+  --secondary:#1e08a7;
+  --accent:#ffb703;
+  --dark:#0a0a0a;
+  --light:#f8f9fa;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#fff;
+  color:#333;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+
+/* Navbar */
+.navbar{
+  background:rgba(255,255,255,0.98)!important;
+  backdrop-filter:blur(12px);
+  box-shadow:0 2px 20px rgba(0,0,0,0.1);
+  padding:15px 0;
+}
+
+.navbar-brand{
+  font-weight:700;
+  font-size:1.5rem;
+  color:var(--primary)!important;
+}
+
+.nav-link{
+  color:#333!important;
+  font-weight:500;
+  margin:0 15px;
+  transition:.3s;
+}
+
+.nav-link:hover{
+  color:var(--primary)!important;
+}
+
+.btn-book{
+  background:var(--primary);
+  color:#fff!important;
+  padding:8px 25px;
+  border-radius:25px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-book:hover{
+  background:var(--secondary);
+  transform:translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section{
+  min-height:90vh;
+  background:linear-gradient(135deg,rgba(111,48,160,0.05),rgba(30,8,167,0.05));
+  display:flex;
+  align-items:center;
+  padding:120px 0 80px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-section::before{
+  content:'';
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle,var(--accent),transparent 70%);
+  top:-150px;
+  right:-150px;
+  opacity:.15;
+}
+
+.hero-content h1{
+  font-size:3.5rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:20px;
+  line-height:1.2;
+}
+
+.hero-subtitle{
+  font-size:1.3rem;
+  color:#666;
+  margin-bottom:15px;
+  font-weight:500;
+}
+
+.hero-tagline{
+  font-size:1rem;
+  color:#888;
+  margin-bottom:30px;
+}
+
+.hero-img{
+  max-width:100%;
+  height:auto;
+  border-radius:30px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.15);
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+/* Section Styling */
+.section-padding{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title small{
+  color:var(--accent);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.section-title h2{
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-top:10px;
+}
+
+/* About Section */
+.about-section{
+  background:#f8f9fa;
+}
+
+.about-image{
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.1);
+  max-width:100%;
+  height:auto;
+}
+
+.about-content h3{
+  font-size:2rem;
+  color:var(--primary);
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+.about-content h4{
+  font-size:1.4rem;
+  color:var(--secondary);
+  font-weight:600;
+  margin:30px 0 15px;
+}
+
+.about-highlight{
+  border-left:4px solid var(--accent);
+  padding-left:20px;
+  font-style:italic;
+  color:#666;
+  margin:20px 0;
+}
+
+/* Services Section */
+.services-section{
+  background:#fff;
+}
+
+.service-card{
+  background:#fff;
+  border-radius:20px;
+  padding:40px 30px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.08);
+  transition:.4s;
+  height:100%;
+  border:2px solid transparent;
+}
+
+.service-card:hover{
+  transform:translateY(-10px);
+  border-color:var(--accent);
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+.service-icon{
+  width:80px;
+  height:80px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 25px;
+  font-size:2rem;
+  color:#fff;
+}
+
+.service-card h5{
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:15px;
+  font-size:1.3rem;
+}
+
+.service-card p{
+  color:#666;
+  line-height:1.7;
+}
+
+/* Vision Section */
+.vision-section{
+  background:linear-gradient(135deg,rgba(111,48,160,0.05),rgba(30,8,167,0.05));
+  padding:100px 0;
+}
+
+.vision-content{
+  text-align:center;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.vision-content h2{
+  font-size:2.5rem;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:30px;
+}
+
+.vision-content p{
+  font-size:1.1rem;
+  color:#666;
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.vision-icon{
+  width:100px;
+  height:100px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 30px;
+  font-size:3rem;
+  color:#fff;
+}
+
+/* Testimonials */
+.testimonials-section{
+  background:#f8f9fa;
+}
+
+.testimonial-card{
+  background:#fff;
+  border-radius:20px;
+  padding:35px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.08);
+  height:100%;
+  transition:.3s;
+}
+
+.testimonial-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.12);
+}
+
+.testimonial-card p{
+  font-style:italic;
+  color:#666;
+  margin-bottom:20px;
+  line-height:1.7;
+}
+
+.testimonial-author{
+  font-weight:600;
+  color:var(--primary);
+}
+
+/* CTA Section */
+.cta-section{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  padding:80px 0;
+  text-align:center;
+  color:#fff;
+}
+
+.cta-section h2{
+  font-size:2.5rem;
+  font-weight:700;
+  margin-bottom:20px;
+  color:#fff;
+}
+
+.cta-section p{
+  font-size:1.2rem;
+  margin-bottom:30px;
+}
+
+.btn-cta{
+  background:#fff;
+  color:var(--primary);
+  padding:15px 40px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:1.1rem;
+  border:none;
+  transition:.3s;
+}
+
+.btn-cta:hover{
+  background:var(--accent);
+  color:#fff;
+  transform:scale(1.05);
+}
+
+/* Contact Section */
+.contact-section{
+  padding:100px 0;
+  background:#fff;
+}
+
+.contact-info{
+  background:#f8f9fa;
+  border-radius:20px;
+  padding:40px;
+  margin-bottom:30px;
+}
+
+.contact-item{
+  display:flex;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.contact-item i{
+  width:50px;
+  height:50px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:1.3rem;
+  margin-right:20px;
+}
+
+.contact-form{
+  background:#f8f9fa;
+  border-radius:20px;
+  padding:40px;
+}
+
+.form-control{
+  border-radius:10px;
+  padding:12px 20px;
+  border:2px solid #e0e0e0;
+  margin-bottom:20px;
+}
+
+.form-control:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 0.2rem rgba(111,48,160,0.25);
+}
+
+/* Footer */
+footer{
+  background:var(--dark);
+  color:#fff;
+  padding:60px 0 30px;
+}
+
+.footer-section{
+  margin-bottom:30px;
+}
+
+.footer-section h5{
+  font-weight:700;
+  margin-bottom:20px;
+  color:var(--accent);
+}
+
+.footer-section ul{
+  list-style:none;
+  padding:0;
+}
+
+.footer-section ul li{
+  margin-bottom:10px;
+}
+
+.footer-section ul li a{
+  color:#aaa;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.footer-section ul li a:hover{
+  color:#fff;
+}
+
+.social-links a{
+  display:inline-block;
+  width:40px;
+  height:40px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;
+  text-align:center;
+  line-height:40px;
+  color:#fff;
+  margin-right:10px;
+  transition:.3s;
+}
+
+.social-links a:hover{
+  background:var(--accent);
+  transform:translateY(-5px);
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+  margin-top:40px;
+  text-align:center;
+  color:#aaa;
+}
+
+/* WhatsApp Button */
+.whatsapp-float{
+  position:fixed;
+  width:60px;
+  height:60px;
+  bottom:30px;
+  right:30px;
+  background:#25D366;
+  color:#fff;
+  border-radius:50%;
+  text-align:center;
+  font-size:30px;
+  box-shadow:0 5px 20px rgba(37,211,102,0.4);
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.3s;
+}
+
+.whatsapp-float:hover{
+  transform:scale(1.1);
+  color:#fff;
+}
+
+/* Newsletter */
+.newsletter-section{
+  background:#f8f9fa;
+  padding:60px 0;
+}
+
+.newsletter-content{
+  max-width:700px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.newsletter-form{
+  display:flex;
+  gap:10px;
+  margin-top:30px;
+}
+
+.newsletter-form input{
+  flex:1;
+  padding:15px 20px;
+  border-radius:30px;
+  border:2px solid #e0e0e0;
+}
+
+.newsletter-form button{
+  padding:15px 35px;
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.newsletter-form button:hover{
+  background:var(--secondary);
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-content h1{font-size:2.5rem}
+  .section-title h2{font-size:2rem}
+  .newsletter-form{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div style="background:var(--dark);color:#fff;padding:10px 0;font-size:0.9rem;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 text-center text-md-start">
+        <i class="fas fa-phone-alt"></i> +91 9160158835 | 
+        <i class="fas fa-envelope"></i> info@deepikareddy.com
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="#" style="color:#fff;margin:0 10px;"><i class="fab fa-facebook"></i></a>
+        <a href="#" style="color:#fff;margin:0 10px;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color:#fff;margin:0 10px;"><i class="fab fa-linkedin"></i></a>
+        <a href="#" style="color:#fff;margin:0 10px;"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Dr. Deepika Reddy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services & Consults</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Healing Voices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link btn-book" href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="hero-content">
+          <h1>Healing Mind & Body, The Holistic Way</h1>
+          <p class="hero-subtitle">Wellness Consultant | Natural Health Expert | 15+ Years Experience</p>
+          <p class="hero-tagline">Bridging Traditional Wisdom with Modern Science & Innovation</p>
+          <a href="#contact" class="btn btn-cta">Book Now</a>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center" data-aos="fade-left">
+        <img src="img.jpeg" alt="Dr. Deepika Reddy" class="hero-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section section-padding">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <small>About Me</small>
+      <h2>Dr. Deepika Reddy – Wellness Consultant</h2>
+    </div>
+    
+    <div class="row align-items-center">
+      <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right">
+        <img src="img2.jpeg" alt="Deepika Reddy" class="about-image">
+      </div>
+      
+      <div class="col-lg-8" data-aos="fade-left">
+        <h3>Natural Health Expert | Holistic Wellness Educator</h3>
+        
+        <p class="about-highlight">
+          Bridging Ancient Wisdom with Modern Science & Innovative Practices
+        </p>
+        
+        <p>
+          With over <strong>15+ years of hands-on experience</strong>, Dr. Deepika Reddy is a dedicated wellness 
+          consultant known for transforming lives through holistic health approaches. She specializes in 
+          <strong>natural healing, mind-body wellness</strong>, and helping clients achieve optimal health 
+          through evidence-based traditional practices combined with modern understanding.
+        </p>
+        
+        <p>
+          Beyond consultation, Dr. Deepika works closely with <strong>individuals, families, and health-conscious 
+          professionals</strong> as a wellness educator—guiding them in lifestyle optimization, stress management, 
+          and sustainable health strategies. Her practical approach bridges ancient wisdom with scientific validation, 
+          ensuring measurable health outcomes.
+        </p>
+        
+        <h4>Wellness + Innovation Future Vision</h4>
+        
+        <p>
+          In addition to her clinical practice, Dr. Deepika Reddy is actively involved in 
+          <strong>health education and public awareness</strong>, conducting workshops, wellness seminars, 
+          and professional training programs.
+        </p>
+        
+        <p>
+          Her vision is to empower individuals and communities by combining time-tested healing principles, 
+          modern wellness practices, and real-world insights—creating environments and mindsets that 
+          inspire <strong>vitality, balance, and long-term wellbeing</strong>.
+        </p>
+        
+        <a href="about.html" class="btn btn-cta mt-3">Learn More About Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services" class="services-section section-padding">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <small>What I Offer</small>
+      <h2>Services & Consultations</h2>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6" data-aos="fade-up">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h5>Personal Health Consultation</h5>
+          <p>Personalized wellness plans tailored to your unique constitution, lifestyle, and health goals for optimal vitality.</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-spa"></i>
+          </div>
+          <h5>Mind-Body Healing</h5>
+          <p>Holistic approaches to mental wellness, stress management, and emotional balance through natural therapies.</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h5>Lifestyle Consulting</h5>
+          <p>Comprehensive guidance on diet, exercise, sleep patterns, and daily routines for sustainable wellness.</p>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h5>Wellness Workshops</h5>
+          <p>Educational seminars and training sessions on holistic health, preventive care, and natural healing practices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION SECTION -->
+<section class="vision-section">
+  <div class="container">
+    <div class="vision-content" data-aos="fade-up">
+      <div class="vision-icon">
+        <i class="fas fa-lightbulb"></i>
+      </div>
+      <h2>Wellness + Innovation Future Vision</h2>
+      <p>
+        In collaboration with modern wellness technology, Dr. Deepika Reddy is working on bringing 
+        holistic health into the digital age — creating awareness tools, personalized health analysis 
+        systems, and digital wellness platforms.
+      </p>
+      <p>
+        The goal is to make authentic wellness practices accessible to everyone, combining the 
+        wisdom of traditional healing with the precision of modern science and technology.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials" class="testimonials-section section-padding">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <small>Client Experiences</small>
+      <h2>Healing Voices</h2>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="testimonial-card">
+          <p>"Dr. Deepika's holistic approach transformed my health completely. Her personalized guidance helped me overcome chronic issues I struggled with for years."</p>
+          <div class="testimonial-author">— Priya S.</div>
+        </div>
+      </div>
+      
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card">
+          <p>"The wellness consultation was life-changing. Dr. Deepika's knowledge and compassionate approach made all the difference in my healing journey."</p>
+          <div class="testimonial-author">— Rajesh M.</div>
+        </div>
+      </div>
+      
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card">
+          <p>"Highly recommend Dr. Deepika's services. Her expertise in natural healing and practical lifestyle advice helped me achieve balance and vitality."</p>
+          <div class="testimonial-author">— Ananya K.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-content" data-aos="fade-up">
+      <h3 style="color:var(--primary);font-weight:700;">Stay Updated</h3>
+      <p style="color:#666;">Subscribe to our wellness newsletter for health tips, insights, and updates.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p style="font-size:0.85rem;color:#999;margin-top:15px;">We don't spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="container" data-aos="zoom-in">
+    <h2>Ready To Transform Your Health?</h2>
+    <p>Book a consultation today and start your wellness journey</p>
+    <a href="#contact" class="btn btn-cta">Book Now</a>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <small>Get In Touch</small>
+      <h2>Contact Us</h2>
+    </div>
+    
+    <div class="row">
+      <div class="col-lg-5 mb-4" data-aos="fade-right">
+        <div class="contact-info">
+          <h4 style="color:var(--primary);font-weight:700;margin-bottom:30px;">Contact Information</h4>
+          
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>Address</strong><br>
+              Wellness Center, Hyderabad
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Phone</strong><br>
+              +91 9160158835<br>
+              +91 9347513868
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong><br>
+              info@deepikareddy.com
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Working Hours</strong><br>
+              Mon - Sat: 9:00 AM - 6:00 PM
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="contact-form">
+          <h4 style="color:var(--primary);font-weight:700;margin-bottom:30px;">Send Us a Message</h4>
+          <form>
+            <input type="text" class="form-control" placeholder="Your Name" required>
+            <input type="email" class="form-control" placeholder="Your Email" required>
+            <input type="tel" class="form-control" placeholder="Your Phone">
+            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn btn-cta w-100">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 footer-section">
+        <h5>Dr. Deepika Reddy</h5>
+        <p style="color:#aaa;">Empowering individuals through holistic wellness, natural healing, and sustainable health practices.</p>
+        <div class="social-links mt-3">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="col-lg-2 footer-section">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-lg-3 footer-section">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Personal Health Consultation</a></li>
+          <li><a href="#">Mind-Body Healing</a></li>
+          <li><a href="#">Lifestyle Consulting</a></li>
+          <li><a href="#">Wellness Workshops</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-lg-3 footer-section">
+        <h5>Contact Info</h5>
+        <ul>
+          <li style="color:#aaa;"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</li>
+          <li><a href="tel:+919160158835"><i class="fas fa-phone"></i> +91 9160158835</a></li>
+          <li><a href="mailto:info@deepikareddy.com"><i class="fas fa-envelope"></i> info@deepikareddy.com</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start mb-2">
+          <p style="margin:0;">&copy; 2026 Dr. Deepika Reddy. All Rights Reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="#" style="color:#aaa;text-decoration:none;margin:0 10px;">Terms & Conditions</a>
+          <a href="#" style="color:#aaa;text-decoration:none;margin:0 10px;">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/919347513868" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    once: true,
+    offset: 100
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+      navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.15)';
+    } else {
+      navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+    }
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
