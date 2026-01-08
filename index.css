@@ -1,3 +1,89 @@
+/* Modern WhatsApp Channel Section Styles */
+.whatsapp-channel-section {
+  background: linear-gradient(120deg, #f8fafc 60%, #e9e3f8 100%);
+  padding: 36px 0 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.whatsapp-card {
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 8px 40px rgba(111,48,160,0.10), 0 1.5px 8px rgba(30,8,167,0.07);
+  border-radius: 32px;
+  padding: 32px 24px 24px 24px;
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #ece6fa;
+  position: relative;
+  transition: box-shadow .3s;
+}
+.whatsapp-card:hover {
+  box-shadow: 0 16px 60px rgba(111,48,160,0.18), 0 2px 12px rgba(30,8,167,0.10);
+}
+.whatsapp-card ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 24px 0 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+.whatsapp-card ul li {
+  font-size: 1.01rem;
+  color: #4b3869;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 0 0 6px 0;
+}
+.whatsapp-card ul li::before {
+  content: '✔️';
+  margin-right: 8px;
+  font-size: 1.1em;
+}
+@media (max-width: 700px) {
+  .whatsapp-card ul {
+    grid-template-columns: 1fr;
+    gap: 8px 0;
+  }
+}
+.whatsapp-card p {
+  color: #3a2c4e;
+  font-size: 1.13rem;
+  margin-bottom: 10px;
+}
+.whatsapp-join-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #25D366 60%, #128C7E 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 14px 36px;
+  border-radius: 40px;
+  border: none;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.13);
+  transition: background .2s, transform .2s;
+  text-decoration: none;
+  margin-top: 18px;
+}
+.whatsapp-join-btn img {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 2px 4px rgba(37,211,102,0.12));
+}
+.whatsapp-join-btn:hover {
+  background: linear-gradient(90deg, #128C7E 60%, #25D366 100%);
+  color: #fff;
+  transform: translateY(-2px) scale(1.04);
+}
 @media(max-width:768px){
   .hero-img-wrapper {
     margin-top: 32px;
